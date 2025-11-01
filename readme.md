@@ -1,0 +1,41 @@
+```
+- CONSULTANT
+  - .idea
+  - frontend (Vue 3 + Vite frontend)
+    - src
+      - components
+        - ChatContainer.vue
+      - App.vue
+      - main.js
+      - style.css
+    - index.html
+    - package.json
+    - vite.config.js
+    - tailwind.config.js
+    - postcss.config.js
+  - src
+    - main
+      - java
+        - com
+          - itheima
+            - consultant
+              - aiservice
+                - ConsultantService.java
+              - config
+                - CommonConfig.java
+              - controller
+                - ChatController.java
+              - repository
+                - RedisChatMemoryStore.java
+              - ConsultantApplication.java
+      - resources
+        - static (Built frontend files served by Spring Boot)
+          - index.html
+        - templates
+        - application.yml
+        - system.txt
+    - test
+  - target
+  - pom.xml
+```
+
