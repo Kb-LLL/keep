@@ -9,7 +9,7 @@ import java.util.Map;
 
 @RestController
 @RequestMapping("/auth")
-@CrossOrigin(origins = "http://localhost:3000")
+//@CrossOrigin(origins = "http://localhost:3000")
 public class AuthController {
 
     @Autowired
@@ -21,14 +21,19 @@ public class AuthController {
         String username = body.get("username");
         String password = body.get("password");
         String nickname = body.get("nickname");
-        // 简单参数校验
+
+        System.out.println("注册请求: username=" + username + ", password=" + password);
+
         if (username == null || username.isBlank()) return Result.error("用户名不能为空");
         if (password == null || password.length() < 6) return Result.error("密码不能少于6位");
+
         try {
             authService.register(username, password, nickname);
             return Result.success();
-        } catch (RuntimeException e) {
-            return Result.error(e.getMessage());
+        } catch (Exception e) {
+            System.out.println("注册异常: " + e.getMessage());
+            e.printStackTrace();
+            return Result.error(e.getMessage() != null ? e.getMessage() : "注册失败，请检查数据库配置");
         }
     }
 

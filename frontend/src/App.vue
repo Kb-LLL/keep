@@ -1,18 +1,22 @@
 <template>
+  <!-- 用 RouterView 完全替换，不渲染任何额外 DOM -->
   <RouterView />
-  <div id="app" class="flex flex-col h-screen bg-gray-50">
-    <ChatContainer />
-  </div>
 </template>
 
-<script>
-import ChatContainer from './components/ChatContainer.vue'
+<script setup>
 import { RouterView } from 'vue-router'
-export default {
-  name: 'App',
-  components: {
-    ChatContainer,
-    RouterView
-  }
-}
 </script>
+
+<style>
+/* 全局禁止页面超出滚动 */
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow: hidden;  /* 关键：禁止 body 滚动 */
+}
+
+#app {
+  height: 100%;
+}
+</style>
