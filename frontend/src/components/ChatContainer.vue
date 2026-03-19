@@ -5,7 +5,13 @@
       <div class="flex items-center">
         <div class="text-xl font-bold text-blue-600">AI顾问</div>
       </div>
+
       <div class="flex items-center space-x-3">
+        <!-- 用户昵称 -->
+        <span class="text-sm text-gray-600">
+          <i class="fas fa-user-circle mr-1"></i>{{ userInfo.nickname || userInfo.username }}
+        </span>
+        <!-- 新建会话 -->
         <button
           @click="startNewConversation"
           class="ml-2 p-3 rounded-lg bg-green-500 hover:bg-green-600 text-white"
@@ -13,8 +19,13 @@
         >
           <i class="fas fa-plus"></i>
         </button>
+        <!-- 暗黑模式 -->
         <button @click="toggleDarkMode" class="p-2 rounded-full hover:bg-gray-100">
           <i :class="darkMode ? 'fas fa-moon text-gray-600' : 'fas fa-sun text-gray-600'"></i>
+        </button>
+        <!-- 登出 -->
+        <button @click="handleLogout" class="p-2 px-3 rounded-lg bg-red-500 hover:bg-red-600 text-white text-sm">
+          <i class="fas fa-sign-out-alt mr-1"></i>退出
         </button>
       </div>
     </header>
@@ -135,10 +146,13 @@
 
 <script>
 import { ref, nextTick, onMounted, watch } from 'vue'
-
+import { authApi } from '../api/auth.js'
+import { useRouter } from 'vue-router'
 export default {
   name: 'ChatContainer',
   setup() {
+    const router = useRouter()
+    const userInfo = ref(JSON.parse(localStorage.getItem('userInfo') || '{}'))
     const messages = ref([])
     const userInput = ref('')
     const isLoading = ref(false)
@@ -150,6 +164,12 @@ export default {
     let controller = null
     let typingInterval = null
 
+    const handleLogout = async () => {
+      await authApi.logout()
+      localStorage.removeItem('satoken')
+      localStorage.removeItem('userInfo')
+      router.push('/login')
+    }
     // 调整文本区域高度
     const adjustTextareaHeight = () => {
       const textareaEl = textarea.value
@@ -251,9 +271,11 @@ export default {
       isLoading.value = true
 
       try {
+        const token = localStorage.getItem('satoken') || ''
         // 使用 fetch API 直接处理流式响应
         const response = await fetch(`/api/chat?message=${encodeURIComponent(userMessage.content)}&memoryId=${memoryId.value}`, {
-          signal: controller.signal
+          signal: controller.signal,
+          headers: { 'satoken': token }
         })
 
         if (!response.ok) {
@@ -378,6 +400,8 @@ export default {
     watch(messages, scrollToBottom, { deep: true })
 
     return {
+      userInfo,
+      handleLogout,
       messages,
       userInput,
       isLoading,
