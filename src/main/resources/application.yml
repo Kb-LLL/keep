@@ -3,13 +3,13 @@ langchain4j:
     chat-model:
       base-url: https://dashscope.aliyuncs.com/compatible-mode/v1
       api-key: ${API-KEY}
-      model-name: qwen3.5-27b
+      model-name: qwen3.5-plus
       log-requests: true
       log-responses: true
     streaming-chat-model:
       base-url: https://dashscope.aliyuncs.com/compatible-mode/v1
       api-key: ${API-KEY}
-      model-name: qwen3.5-27b
+      model-name: qwen3.5-plus
       log-requests: true
       log-responses: true
     embedding-model:
